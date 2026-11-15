@@ -118,6 +118,9 @@ export interface IRegistration extends Document {
   contestId: mongoose.Types.ObjectId;
   userId: mongoose.Types.ObjectId;
   registeredAt: Date;
+  isVirtual?: boolean;
+  virtualStartAt?: Date;
+  virtualEndAt?: Date;
 }
 
 const RegistrationSchema = new Schema<IRegistration>({
@@ -136,6 +139,16 @@ const RegistrationSchema = new Schema<IRegistration>({
   registeredAt: {
     type: Date,
     default: Date.now,
+  },
+  isVirtual: {
+    type: Boolean,
+    default: false,
+  },
+  virtualStartAt: {
+    type: Date,
+  },
+  virtualEndAt: {
+    type: Date,
   },
 });
 

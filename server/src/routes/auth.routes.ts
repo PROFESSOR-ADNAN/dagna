@@ -15,6 +15,7 @@ const authLimiter = createRateLimiter({
 
 router.post('/register', authLimiter, AuthController.register);
 router.post('/login', authLimiter, AuthController.login);
+router.post('/demo-login', AuthController.demoLogin);
 router.post('/refresh', AuthController.refresh);
 router.post('/logout', AuthController.logout);
 

@@ -2,9 +2,53 @@
 
 [![CI Pipeline](https://github.com/PROFESSOR-ADNAN/dagna/actions/workflows/ci.yml/badge.svg)](https://github.com/PROFESSOR-ADNAN/dagna/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Production_Ready-emerald.svg)](#)
+[![API Status](https://img.shields.io/badge/Dagna_API-Operational-brightgreen.svg?style=flat-square)](https://dagna-api.onrender.com/api/v1/status/health)
+[![Swagger Docs](https://img.shields.io/badge/OpenAPI_3.0-Interactive_Docs-38bdf8.svg?style=flat-square)](https://dagna-api.onrender.com/api/v1/docs)
+[![FinTech](https://img.shields.io/badge/FinTech-Chapa_Payment_+_AfroMessage_SMS-f59e0b.svg?style=flat-square)](https://dagna-api.onrender.com/api/v1/docs)
+[![Live Evaluation](https://img.shields.io/badge/Sandbox-cgroups_v2_+_Ephemeral_Runner-purple.svg?style=flat-square)](#)
 
 > **Dagna (ዳኛ, "judge" in Amharic)** is an industrial-strength, production-grade online judge and contest platform designed for competitive programmers, university clubs, and ICPC/OI contest organizers. It executes untrusted code submitted by strangers inside multi-layered Linux sandboxes, coordinates a pull-based judge fleet over private WireGuard tunnels, renders live scoreboards with freeze confidentiality, and calculates deterministic Codeforces-style Elo ratings.
+
+---
+
+## ⚡ 1-Click Recruiter & Reviewer Interactive Demo
+
+Reviewing this project for a software engineering or tech lead role? Test every role instantly without typing passwords:
+
+1. Click the **Demo Persona Switcher** dropdown in the navigation header.
+2. Select any role:
+   - 🛡️ **Administrator (`demo_admin`)**: Full control over judge node fleets, queue draining, audit logs, and rating recomputation.
+   - ✍️ **Problem Setter (`demo_setter`)**: Access to the problem authoring studio, editorial creation, and automated stress test generator.
+   - 🏆 **Contestant (`demo_contestant`)**: Candidate Master (1950 rating) with access to ICPC contests, code evaluation, custom inputs, and digital passes.
+3. Explore the live interactive API docs at [https://dagna-api.onrender.com/api/v1/docs](https://dagna-api.onrender.com/api/v1/docs).
+4. Inspect real-time judge telemetry and system health at [Status Dashboard](https://dagna-api.onrender.com/api/v1/status/health).
+
+---
+
+## 🌟 20 Flagship Production Features
+
+| # | Feature | Status & Technical Implementation |
+|---|---|---|
+| 1 | **1-Click Demo Persona Switcher** | Instant privilege tokens (`admin`, `setter`, `contestant`) via `POST /api/v1/auth/demo-login` |
+| 2 | **Ephemeral Sandbox "Run Code"** | Safe stdin test execution without queuing via `POST /api/v1/submissions/run-custom` |
+| 3 | **Visual Testcase Diff Viewer** | Side-by-side expected vs actual output diff with line and character highlighting |
+| 4 | **ICPC Freeze & Reveal Ceremony** | Interactive live simulator with auto-play, step forward, and animated standings leaps |
+| 5 | **Rating Distribution Bell Curve** | Codeforces-style colored rating tiers (Grandmaster down to Newbie) on Leaderboard |
+| 6 | **52-Week Submission Activity Heatmap** | GitHub-style 365-day grid tracking streaks and daily submission density on Profile |
+| 7 | **Live SSE Stream & Toast Notifications** | Server-Sent Events push verdict outcomes straight to floating toast cards |
+| 8 | **Live Judge Fleet & Platform Telemetry** | `/status` page monitoring MongoDB ping, Upstash Redis ping, queue depth, RSS memory |
+| 9 | **Interactive Swagger / OpenAPI 3.0** | Comprehensive interactive endpoint documentation mounted at `/api/v1/docs` |
+| 10 | **Automated Realistic Database Seed** | `npm run seed` with 10 classic CP problems, editorials, and national contest |
+| 11 | **Winnowing-based Plagiarism Detection** | MOSS-style tokenized k-gram fingerprinting matrix via `POST /api/v1/contests/:id/plagiarism` |
+| 12 | **Virtual Contest Simulation Mode** | Compete against historic freeze clock with personal virtual timer via `POST /api/v1/contests/:id/virtual` |
+| 13 | **Interactive Editorial & Solution Forum** | Formal proofs, time/space complexity, and C++/Python solutions on Problem page |
+| 14 | **Automated Stress Testcase Generator** | Problem setters generate random tests and auto-compute answers via reference solution |
+| 15 | **Chapa Digital Contest Pass & Ticket** | Verifiable admission ticket with Ethiopian Birr stamp and SVG QR verification code |
+| 16 | **Rich Bilingual UI (English & Amharic)** | Instant language toggle showcasing Ethiopic font rendering (Noto Sans Ethiopic) |
+| 17 | **Automated Certificate of Achievement** | Cryptographically signed SVG/PDF certificate generator for contest winners |
+| 18 | **System Design & Threat Model Explorer** | Interactive `/architecture` page demonstrating kernel sandboxing & data flow |
+| 19 | **Cloud Fallback Sandbox Supervisor** | Automatic isolation fallback (process quotas, memory RSS polling) for cloud/Render |
+| 20 | **Live Shields.io Badge Endpoints** | Dynamic SVG/JSON badges for platform status, ratings, and submission counts |
 
 ---
 

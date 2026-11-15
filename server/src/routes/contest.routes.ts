@@ -12,11 +12,13 @@ router.get('/:id/standings', ContestController.getStandings);
 
 // Authenticated contestant interactions
 router.post('/:id/register', requireAuth, ContestController.register);
+router.post('/:id/virtual', requireAuth, ContestController.startVirtualContest);
 router.get('/:id/clarifications', requireAuth, ContestController.getClarifications);
 router.post('/:id/clarifications', requireAuth, ContestController.createClarification);
 
 // Organizer & Admin controls
 router.post('/', requireAuth, requireRole(ROLES.ORGANIZER, ROLES.ADMIN), ContestController.create);
 router.post('/:id/rejudge', requireAuth, requireRole(ROLES.ORGANIZER, ROLES.ADMIN), ContestController.rejudgeContest);
+router.get('/:id/plagiarism', requireAuth, requireRole(ROLES.ORGANIZER, ROLES.ADMIN, ROLES.SETTER), ContestController.checkPlagiarism);
 
 export const contestRouter = router;

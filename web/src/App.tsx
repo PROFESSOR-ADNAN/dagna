@@ -12,12 +12,16 @@ import { ProfilePage } from './pages/ProfilePage.js';
 import { LoginPage } from './pages/LoginPage.js';
 import { RegisterPage } from './pages/RegisterPage.js';
 import { AdminPage } from './pages/AdminPage.js';
+import { StatusPage } from './pages/StatusPage.js';
+import { ArchitecturePage } from './pages/ArchitecturePage.js';
+import { SubmissionToast } from './components/SubmissionToast.js';
 
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
       <div className="min-h-screen flex flex-col bg-slate-900 text-slate-100">
         <Navbar />
+        <SubmissionToast />
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -27,6 +31,8 @@ export const App: React.FC = () => {
             <Route path="/contests/:id" element={<ContestDetailPage />} />
             <Route path="/leaderboard" element={<LeaderboardPage />} />
             <Route path="/groups" element={<GroupsPage />} />
+            <Route path="/status" element={<StatusPage />} />
+            <Route path="/architecture" element={<ArchitecturePage />} />
             <Route path="/profile/:handle" element={<ProfilePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />

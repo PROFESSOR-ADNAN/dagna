@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext.js';
-import { Globe, Clock, ShieldCheck, User as UserIcon, LogOut, Code, Award, Trophy, Users } from 'lucide-react';
+import { Globe, Clock, ShieldCheck, User as UserIcon, LogOut, Code, Award, Trophy, Users, Activity } from 'lucide-react';
+import { DemoSwitcher } from './DemoSwitcher.js';
 
 export const Navbar: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -56,6 +57,14 @@ export const Navbar: React.FC = () => {
               <Users className="w-4 h-4 text-purple-400" />
               <span>{t('nav.groups')}</span>
             </Link>
+            <Link to="/architecture" className="hover:text-white flex items-center space-x-1.5 transition" title="System Design & Kernel Sandboxing">
+              <ShieldCheck className="w-4 h-4 text-sky-400" />
+              <span>Architecture</span>
+            </Link>
+            <Link to="/status" className="hover:text-white flex items-center space-x-1.5 transition" title="Judge Cluster & Platform Telemetry">
+              <Activity className="w-4 h-4 text-emerald-400" />
+              <span>Status</span>
+            </Link>
             {user?.role === 'admin' && (
               <Link to="/admin" className="text-amber-400 hover:text-amber-300 flex items-center space-x-1.5 transition">
                 <ShieldCheck className="w-4 h-4" />
@@ -81,6 +90,9 @@ export const Navbar: React.FC = () => {
             <Globe className="w-3.5 h-3.5 text-slate-400" />
             <span>{i18n.language === 'en' ? 'አማርኛ' : 'English'}</span>
           </button>
+
+          {/* 1-Click Recruiter Demo Persona Switcher */}
+          <DemoSwitcher />
 
           {/* User Auth Section */}
           {user ? (

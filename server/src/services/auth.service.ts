@@ -121,6 +121,48 @@ export class AuthService {
     return { user, accessToken, rawRefreshToken };
   }
 
+  static async demoLogin(persona: 'admin' | 'setter' | 'contestant'): Promise<{ user: IUser; accessToken: string; rawRefreshToken: string }> {
+    const personaMap = {
+      admin: {
+        handle: 'demo_admin',
+        displayName: 'Demo Administrator',
+        email: 'admin.demo@dagna.dev',
+        role: ROLES.ADMIN,
+        rating: 2400,
+      },
+      setter: {
+        handle: 'demo_setter',
+        displayName: 'Demo Problem Setter',
+        email: 'setter.demo@dagna.dev',
+        role: ROLES.SETTER,
+        rating: 2100,
+      },
+      contestant: {
+        handle: 'demo_contestant',
+        displayName: 'Demo Candidate Master',
+        email: 'contestant.demo@dagna.dev',
+        role: ROLES.USER,
+        rating: 1950,
+      },
+    };
+
+    const target = personaMap[persona] || personaMap.contestant;
+    let user = await User.findOne({ handle: target.handle });
+    if (!user) {
+      const passwordHash = await bcrypt.hash('DemoPass2026!', BCRYPT_ROUNDS);
+      user = await User.create({
+        ...target,
+        passwordHash,
+        isEmailVerified: true,
+        isPhoneVerified: true,
+        phone: '+251911223344',
+      });
+    }
+
+    const { accessToken, rawRefreshToken } = await this.generateTokenPair(user);
+    return { user, accessToken, rawRefreshToken };
+  }
+
   static async generateTokenPair(
     user: IUser,
     existingFamilyId?: string

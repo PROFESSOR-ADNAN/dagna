@@ -15,6 +15,8 @@ import {
   Send,
   Check,
 } from 'lucide-react';
+import { SubmissionHeatmap } from '../components/SubmissionHeatmap.js';
+import { RankBadge } from '../components/RatingDistributionChart.js';
 
 export const ProfilePage: React.FC = () => {
   const { handle } = useParams<{ handle: string }>();
@@ -180,7 +182,10 @@ export const ProfilePage: React.FC = () => {
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-400 font-mono">@{profile.handle}</p>
+            <div className="flex items-center space-x-2">
+              <p className="text-xs text-slate-400 font-mono">@{profile.handle}</p>
+              <RankBadge rating={profile.rating} />
+            </div>
           </div>
         </div>
 
@@ -195,6 +200,9 @@ export const ProfilePage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Feature 6: 52-Week Submission Heatmap */}
+      <SubmissionHeatmap submissions={profile.submissions || []} />
 
       {/* Security & Verification Panel (Self Only) */}
       {isSelf && (

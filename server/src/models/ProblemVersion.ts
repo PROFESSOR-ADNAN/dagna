@@ -42,6 +42,12 @@ export interface IProblemVersion extends Document {
     language?: string;
     epsilon?: number;
   };
+  editorial?: {
+    solutionText: string;
+    timeComplexity: string;
+    spaceComplexity: string;
+    codeSnippets?: { cpp?: string; python?: string };
+  };
   validationReport?: Record<string, unknown>;
   createdAt: Date;
 }
@@ -104,6 +110,15 @@ const ProblemVersionSchema = new Schema<IProblemVersion>(
       sourceHash: String,
       language: String,
       epsilon: Number,
+    },
+    editorial: {
+      solutionText: String,
+      timeComplexity: String,
+      spaceComplexity: String,
+      codeSnippets: {
+        cpp: String,
+        python: String,
+      },
     },
     validationReport: {
       type: Schema.Types.Mixed,

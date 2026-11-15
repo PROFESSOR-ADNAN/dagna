@@ -3,12 +3,79 @@ import crypto from 'node:crypto';
 import mongoose from 'mongoose';
 import { Submission } from '../models/Submission.js';
 import { Problem } from '../models/Problem.js';
+import { ProblemVersion } from '../models/ProblemVersion.js';
 import { JudgeJob } from '../models/JudgeJob.js';
 import { AuthenticatedRequest } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
-import { SubmissionCreateSchema, SUBMISSION_STATES } from '@dagna/shared';
+import { SubmissionCreateSchema, SUBMISSION_STATES, LANGUAGES, SupportedLanguage } from '@dagna/shared';
+import { SandboxService } from '../services/sandbox.service.js';
 
 export class SubmissionController {
+  /**
+   * Ephemeral test run with custom stdin (Feature 2)
+   */
+  static async runCustom(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { language, source, stdin, problemId } = req.body;
+
+      if (!source || typeof source !== 'string') {
+        throw new AppError('Source code is required', 400);
+      }
+
+      if (!Object.values(LANGUAGES).includes(language)) {
+        throw new AppError(`Unsupported language: ${language}`, 400);
+      }
+
+      let testInput = stdin || '';
+      let expectedOutput: string | undefined;
+
+      // If no stdin was provided but problemId was specified, use problem's first sample test
+      if (!stdin && problemId) {
+        const problem = await Problem.findById(problemId);
+        if (problem?.currentVersionId) {
+          const version = await ProblemVersion.findById(problem.currentVersionId);
+          if (version?.samples && version.samples.length > 0) {
+            testInput = version.samples[0].input;
+            expectedOutput = version.samples[0].output;
+          }
+        }
+      }
+
+      const runResult = await SandboxService.runCode({
+        language: language as SupportedLanguage,
+        source,
+        stdin: testInput,
+        cpuLimitMs: 3000,
+        memoryLimitMB: 256,
+      });
+
+      let diff: { expected: string; actual: string; isMatch: boolean } | undefined;
+      if (expectedOutput !== undefined) {
+        const actualTrimmed = runResult.stdout.trim();
+        const expectedTrimmed = expectedOutput.trim();
+        const isMatch = actualTrimmed === expectedTrimmed;
+        diff = {
+          expected: expectedTrimmed,
+          actual: actualTrimmed,
+          isMatch,
+        };
+        if (runResult.verdict === 'AC' && !isMatch) {
+          runResult.verdict = 'WA';
+        }
+      }
+
+      res.status(200).json({
+        success: true,
+        result: {
+          ...runResult,
+          input: testInput,
+          diff,
+        },
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
   static async create(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
     const session = await mongoose.startSession();
     session.startTransaction();

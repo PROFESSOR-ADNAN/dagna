@@ -13,6 +13,7 @@ const submissionRateLimiter = createRateLimiter({
   keyPrefix: 'submission_burst',
 });
 
+router.post('/run-custom', SubmissionController.runCustom);
 router.post('/', submissionRateLimiter, SubmissionController.create);
 router.get('/mine', SubmissionController.listMine);
 router.get('/:id', SubmissionController.getById);

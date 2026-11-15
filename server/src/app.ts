@@ -12,6 +12,8 @@ import { adminRouter } from './routes/admin.routes.js';
 import { streamRouter } from './routes/stream.routes.js';
 import { judgeRouter } from './routes/judge.routes.js';
 import { paymentRouter } from './routes/payment.routes.js';
+import { statusRouter } from './routes/status.routes.js';
+import { openApiSpec, renderSwaggerHtml } from './docs/openapi.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 export function createApp(): Express {
@@ -23,11 +25,11 @@ export function createApp(): Express {
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          scriptSrc: ["'self'"],
-          styleSrc: ["'self'", "'unsafe-inline'"],
-          imgSrc: ["'self'", 'data:', 'blob:'],
-          connectSrc: ["'self'"],
-          fontSrc: ["'self'"],
+          scriptSrc: ["'self'", "'unsafe-inline'", "https://unpkg.com"],
+          styleSrc: ["'self'", "'unsafe-inline'", "https://unpkg.com"],
+          imgSrc: ["'self'", 'data:', 'blob:', 'https://validator.swagger.io'],
+          connectSrc: ["'self'", "https://unpkg.com"],
+          fontSrc: ["'self'", "https://unpkg.com"],
           objectSrc: ["'none'"],
           frameAncestors: ["'none'"],
         },
@@ -51,7 +53,17 @@ export function createApp(): Express {
     res.status(200).json({ status: 'ok', timestamp: new Date() });
   });
 
+  // Interactive OpenAPI 3.0 Documentation (Feature 9)
+  app.get('/api/v1/docs/openapi.json', (_req, res) => {
+    res.json(openApiSpec);
+  });
+  app.get('/api/v1/docs', (_req, res) => {
+    res.send(renderSwaggerHtml('/api/v1/docs/openapi.json'));
+  });
+
   // Public API surface (v1)
+  app.use('/api/v1/status', statusRouter);
+  app.use('/api/v1', statusRouter);
   app.use('/api/v1/auth', authRouter);
   app.use('/api/v1/problems', problemRouter);
   app.use('/api/v1/submissions', submissionRouter);

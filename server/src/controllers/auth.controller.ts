@@ -83,6 +83,35 @@ export class AuthController {
     }
   }
 
+  static async demoLogin(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const persona = req.body.persona as 'admin' | 'setter' | 'contestant';
+      const { user, accessToken, rawRefreshToken } = await AuthService.demoLogin(persona || 'contestant');
+
+      res.cookie(REFRESH_COOKIE_NAME, rawRefreshToken, COOKIE_OPTIONS);
+
+      res.status(200).json({
+        success: true,
+        accessToken,
+        refreshToken: rawRefreshToken,
+        user: {
+          id: user._id,
+          handle: user.handle,
+          displayName: user.displayName,
+          email: user.email,
+          role: user.role,
+          rating: user.rating,
+          isMfaEnabled: user.isMfaEnabled,
+          isEmailVerified: user.isEmailVerified,
+          isPhoneVerified: user.isPhoneVerified,
+          phone: user.phone,
+        },
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
   static async refresh(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const rawRefreshToken = req.cookies[REFRESH_COOKIE_NAME] || req.body?.refreshToken;

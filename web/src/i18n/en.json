@@ -8,7 +8,9 @@
     "register": "Sign Up",
     "logout": "Sign Out",
     "profile": "Profile",
-    "admin": "Admin"
+    "admin": "Admin",
+    "status": "System Status",
+    "architecture": "Architecture"
   },
   "problem": {
     "title": "Problem Archive",

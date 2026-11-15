@@ -8,7 +8,9 @@
     "register": "ተመዝገብ (Sign Up)",
     "logout": "ውጣ (Sign Out)",
     "profile": "መገለጫ (Profile)",
-    "admin": "አስተዳዳሪ (Admin)"
+    "admin": "አስተዳዳሪ (Admin)",
+    "status": "ሁኔታ (Status)",
+    "architecture": "ስርዓት አወቃቀር (Architecture)"
   },
   "problem": {
     "title": "የችግሮች መዝገብ",
